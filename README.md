@@ -44,7 +44,7 @@ You file tickets on a kanban board; agents claim them, build in their own git wo
 <!-- LEDGER:START -->
 | Project | Stars | Merged PRs |
 | :--- | ---: | ---: |
-| [cairn](https://github.com/cairn-workspace/cairn) — Self-hosted, open-source multi-agent workspace. You write… | [![cairn: 7 stars](https://img.shields.io/github/stars/cairn-workspace/cairn?style=flat-square&label=%E2%98%85&color=555)](https://github.com/cairn-workspace/cairn/pulls?q=is%3Apr%20is%3Amerged%20author%3Axiechimon) | [1000](https://github.com/cairn-workspace/cairn/pulls?q=is%3Apr%20is%3Amerged%20author%3Axiechimon) |
+| [cairn](https://github.com/cairn-workspace/cairn) — Open-source personal AI agent workspace for macOS &… | [![cairn: 7 stars](https://img.shields.io/github/stars/cairn-workspace/cairn?style=flat-square&label=%E2%98%85&color=555)](https://github.com/cairn-workspace/cairn/pulls?q=is%3Apr%20is%3Amerged%20author%3Axiechimon) | [1000](https://github.com/cairn-workspace/cairn/pulls?q=is%3Apr%20is%3Amerged%20author%3Axiechimon) |
 <!-- LEDGER:END -->
 
 Notable fixes: a CLI's Copilot device-flow routing, SSE responses that discarded valid empty completions, a provider router that rewrote a GA model id back to preview, governance config keys dropped on `PUT`, an API error body that leaked upstream detail, pasted-image paths lost between the terminal and the agent, and a second <kbd>Ctrl</kbd>+<kbd>C</kbd> that could not exit a stuck session.
