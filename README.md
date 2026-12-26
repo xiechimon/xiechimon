@@ -1,7 +1,3 @@
-### AI Agent Engineer
-
-I build Cairn and fix coding agents upstream.
-
 **Cairn**: tell one Coordinator what you want, and it dispatches the work to your coding agents across the computers and subscriptions you already own.
 
 <!-- STATS:START -->
