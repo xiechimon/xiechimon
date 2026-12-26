@@ -1,5 +1,5 @@
-// Regenerates the upstream-contribution ledger in README.md from live GitHub data.
-// Every number in the README is produced by this script, so none of them can go stale.
+// Regenerates the upstream-contribution count in README.md from live GitHub data.
+// The count between the STATS markers is produced by this script, so it cannot go stale.
 //
 //   GH_TOKEN=$(gh auth token) node scripts/refresh-ledger.mjs
 //
@@ -25,7 +25,7 @@ const QUERY = `query($q: String!, $cursor: String) {
 				number
 				url
 				closedAt
-				repository { nameWithOwner stargazerCount description }
+				repository { nameWithOwner stargazerCount }
 			}
 		}
 	}
@@ -40,7 +40,7 @@ async function searchAll() {
 			headers: { authorization: `bearer ${token}`, 'content-type': 'application/json' },
 			body: JSON.stringify({
 				query: QUERY,
-				variables: { q: `author:${LOGIN} is:pr is:merged -user:${LOGIN}`, cursor },
+				variables: { q: `author:${LOGIN} is:pr is:merged -user:${LOGIN} -org:cairn-workspace`, cursor },
 			}),
 		})
 		if (!res.ok) throw new Error(`GraphQL ${res.status}: ${await res.text()}`)
@@ -52,19 +52,6 @@ async function searchAll() {
 	return nodes
 }
 
-// Repos whose own description says less than the reader needs.
-const NOTES = {
-	'ForceInjection/forceinjection.github.io': 'the published site for the AI-fundamentals knowledge base',
-}
-
-// Truncate on a word boundary so a blurb never ends mid-word.
-function shorten(text, max) {
-	if (text.length <= max) return text
-	const cut = text.slice(0, max)
-	const lastSpace = cut.lastIndexOf(' ')
-	return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`
-}
-
 function group(prs) {
 	const byRepo = new Map()
 	for (const pr of prs) {
@@ -72,7 +59,6 @@ function group(prs) {
 		const row = byRepo.get(key) ?? {
 			repo: key,
 			stars: pr.repository.stargazerCount,
-			blurb: (pr.repository.description ?? '').replace(/\s+/g, ' ').trim(),
 			prs: 0,
 			latest: pr.closedAt,
 		}
@@ -83,24 +69,9 @@ function group(prs) {
 	return [...byRepo.values()].sort((a, b) => b.stars - a.stars)
 }
 
-const pullUrl = (repo) =>
-	`https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${LOGIN}`)}`
-
 function renderStats(rows, prs) {
 	const big = rows.filter((r) => r.stars >= 30000).length
 	return `**${prs.length} pull requests merged into ${rows.length} upstream projects, ${big} of them 30k+ star repos.**`
-}
-
-function renderLedger(rows) {
-	const head = ['| Project | Stars | Merged PRs |', '| :--- | ---: | ---: |']
-	const body = rows.map((r) => {
-		const name = r.repo.split('/')[1]
-		const blurb = shorten(NOTES[r.repo] ?? r.blurb, 58)
-		const label = `[${name}](https://github.com/${r.repo})${blurb ? ` — ${blurb}` : ''}`
-		const stars = `[![${name}: ${r.stars} stars](https://img.shields.io/github/stars/${r.repo}?style=flat-square&label=%E2%98%85&color=555)](${pullUrl(r.repo)})`
-		return `| ${label} | ${stars} | [${r.prs}](${pullUrl(r.repo)}) |`
-	})
-	return [...head, ...body].join('\n')
 }
 
 function replaceBlock(markdown, name, content) {
@@ -113,6 +84,5 @@ const prs = await searchAll()
 const rows = group(prs)
 let readme = await readFile(README, 'utf8')
 readme = replaceBlock(readme, 'STATS', renderStats(rows, prs))
-readme = replaceBlock(readme, 'LEDGER', renderLedger(rows))
 await writeFile(README, readme)
 console.log(`${prs.length} merged PRs across ${rows.length} repos written to README.md`)
