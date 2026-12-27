@@ -9,6 +9,9 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 const LOGIN = 'xiechimon'
 const README = new URL('../README.md', import.meta.url)
+// Same filter as the GraphQL query below, so the linked list matches the count.
+const LIST_URL =
+	'https://github.com/search?q=is%3Apr+author%3Axiechimon+is%3Amerged+-user%3Axiechimon+-org%3Acairn-workspace&type=pullrequests'
 
 const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN
 if (!token) {
@@ -71,7 +74,7 @@ function group(prs) {
 
 function renderStats(rows, prs) {
 	const big = rows.filter((r) => r.stars >= 30000).length
-	return `**${prs.length} pull requests merged into ${rows.length} upstream projects, ${big} of them 30k+ star repos.**`
+	return `[${prs.length} merged pull requests](${LIST_URL}) across ${rows.length} upstream projects, ${big} of them with 30k+ stars.`
 }
 
 function replaceBlock(markdown, name, content) {

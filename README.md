@@ -1,7 +1,13 @@
-**Cairn**: tell one Coordinator what you want, and it dispatches the work to your coding agents across the computers and subscriptions you already own.
+### [Cairn](https://cairne.org)
+
+Tell one Coordinator what you want, and it dispatches the work to your coding agents across the computers and subscriptions you already own.
+
+[cairne.org](https://cairne.org) · [GitHub](https://github.com/cairn-workspace/cairn)
+
+### Open source
 
 <!-- STATS:START -->
-**31 pull requests merged into 14 upstream projects, 5 of them 30k+ star repos.**
+[31 merged pull requests](https://github.com/search?q=is%3Apr+author%3Axiechimon+is%3Amerged+-user%3Axiechimon+-org%3Acairn-workspace&type=pullrequests) across 14 upstream projects, 5 of them with 30k+ stars.
 <!-- STATS:END -->
 
 - [oh-my-pi](https://github.com/can1357/oh-my-pi/pull/12605): the agent loop dropped a turn from context when a stream ended without events
